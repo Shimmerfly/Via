@@ -25,9 +25,9 @@ open class Shell : ViaActivity() {
     private lateinit var softInputAssist: SoftInputAssistObserver
 
     override fun onCreate(savedInstanceState: Bundle?) {
-        // Original CustomTab uses the platform-fitted window; only the main
-        // browser Shell opts into the edge-to-edge canvas.
-        if (!intent.getBooleanExtra("CUSTOM_TAB", false)) WindowInsetsHelper.enableEdgeToEdge(this)
+        // Enable edge-to-edge for both normal browser and Custom Tabs so BrowserInsetsPolicy
+        // manages system-bar and cutout insets uniformly across API 29-37.
+        WindowInsetsHelper.enableEdgeToEdge(this)
         super.onCreate(savedInstanceState)
         window.attributes = window.attributes.apply {
             layoutInDisplayCutoutMode =
@@ -113,7 +113,6 @@ open class Shell : ViaActivity() {
             action == "block_ads" -> dev.ujhhgtg.via.settings.compose.KsuBlockAdsSettingsFragment()
             action == "settings_operation" -> dev.ujhhgtg.via.settings.compose.KsuGesturesSettingsFragment()
             action == "font" -> dev.ujhhgtg.via.settings.compose.KsuFontSettingsFragment()
-            action == "password_manager" -> dev.ujhhgtg.via.settings.compose.KsuPasswordSettingsFragment()
             action == "customize_context_menu" -> dev.ujhhgtg.via.settings.compose.KsuContextMenuSettingsFragment()
             action == "reader_mode" -> dev.ujhhgtg.via.settings.compose.KsuReaderSettingsFragment()
             action == "toolbars_settings" -> dev.ujhhgtg.via.settings.compose.KsuToolbarSettingsFragment()
@@ -128,7 +127,6 @@ open class Shell : ViaActivity() {
     fun openPage(action: String) {
         when (action.substringBefore(':')) {
             "homepage_customization" -> navigate(dev.ujhhgtg.via.home.HomeCustomizationFragment())
-            "password_manager" -> navigate(dev.ujhhgtg.via.passwords.PasswordManagerFragment())
             "site_conf" -> navigate(dev.ujhhgtg.via.sites.GlobalSiteSettingsFragment())
             "user_syns" -> navigate(dev.ujhhgtg.via.sync.SyncSettingsFragment())
             else -> openSettings(action)
@@ -177,6 +175,10 @@ open class Shell : ViaActivity() {
         val browser = browserFragment()
         return event.action == KeyEvent.ACTION_DOWN && browser?.isVisible == true && browser.onKeyDown(
             event) || super.dispatchKeyEvent(event)
+    }
+
+    fun setSoftInputResizeEnabled(enabled: Boolean) {
+        if (::softInputAssist.isInitialized) softInputAssist.resizeEnabled = enabled
     }
 
     private fun browserFragment() = supportFragmentManager.findFragmentByTag(BrowserFragment::class.java.name) as? BrowserFragment

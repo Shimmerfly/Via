@@ -37,16 +37,14 @@ private val EXPORT_LABELS = intArrayOf(
     R.string.action_history,
     R.string.recently_closed_tabs,
     R.string.settings,
-    R.string.passwords,
 )
-private val EXPORT_MASKS = intArrayOf(2, 4, 8, 16, 1, 32)
+private val EXPORT_MASKS = intArrayOf(2, 4, 8, 16, 1)
 private val EXPORT_ICONS = intArrayOf(
     R.drawable.ic_ksu_bookmark,
     R.drawable.ic_ksu_star,
     R.drawable.ic_ksu_history,
     R.drawable.ic_ksu_tab,
     R.drawable.ic_ksu_settings,
-    R.drawable.ic_ksu_password,
 )
 
 private val SUGGESTION_LABELS = intArrayOf(
@@ -138,7 +136,7 @@ class KsuClearOnExitSettingsFragment : KsuPageFragment() {
 /** The export page's section picker: returns the chosen sections to the caller. */
 class KsuExportSectionsSettingsFragment : KsuPageFragment() {
     override val titleRes = R.string.export_data
-    private var working: BooleanArray = booleanArrayOf(true, true, true, true, true, false)
+    private var working: BooleanArray = booleanArrayOf(true, true, true, true, true)
 
     override fun groups(): List<KsuGroup> = listOf(
         KsuGroup(null, EXPORT_LABELS.indices.map { index ->

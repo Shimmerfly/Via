@@ -137,7 +137,6 @@ class KsuGeneralSettingsFragment : KsuPageFragment() {
             KsuGroup(getString(R.string.settings_group_system), listOf(
                 KsuNavRow(3, R.drawable.ic_ksu_delete_sweep, getString(R.string.clear_data)),
                 KsuNavRow(18, R.drawable.ic_ksu_logout, getString(R.string.clear_data_on_exit)),
-                KsuNavRow(36, R.drawable.ic_ksu_password, getString(R.string.password_manager)),
                 KsuNavRow(24, R.drawable.ic_ksu_apps, getString(R.string.setting_default)),
             )),
         )
@@ -170,7 +169,6 @@ class KsuGeneralSettingsFragment : KsuPageFragment() {
             31 -> shell.navigate(KsuSearchSettingsFragment())
             32 -> shell.navigate(KsuToolbarSettingsFragment())
             35 -> shell.navigate(KsuFontSettingsFragment())
-            36 -> shell.navigate(KsuPasswordSettingsFragment())
             37 -> shell.navigate(KsuContextMenuSettingsFragment())
         }
     }

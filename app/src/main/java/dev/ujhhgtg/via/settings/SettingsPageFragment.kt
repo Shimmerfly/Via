@@ -6,6 +6,7 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.LinearLayout
 import androidx.fragment.app.Fragment
+import dev.ujhhgtg.via.data.BrowserPreferences
 import dev.ujhhgtg.via.ui.SwipeBackLayout
 import dev.ujhhgtg.via.ui.BrowserBackgrounds
 import dev.ujhhgtg.via.ui.dp
@@ -37,6 +38,7 @@ abstract class SettingsPageFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+        if (!isHidden) applySystemBarAppearance()
         SettingsSwipeBack.install(this, view as SwipeBackLayout, ::allowPredictiveBack, ::onToolbarBack)
     }
 
@@ -63,9 +65,20 @@ abstract class SettingsPageFragment : Fragment() {
         super.onPause()
     }
 
+    protected open fun applySystemBarAppearance() {
+        val context = context ?: return
+        dev.ujhhgtg.via.common.WindowInsetsHelper.applyThemeBars(context, BrowserPreferences(context).isNightMode)
+    }
+
+    override fun onHiddenChanged(hidden: Boolean) {
+        super.onHiddenChanged(hidden)
+        if (!hidden && view != null) applySystemBarAppearance()
+    }
+
     override fun onResume() {
         super.onResume()
         view?.importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_AUTO
+        if (!isHidden) applySystemBarAppearance()
         if (themeRefreshPending) refreshForTheme()
     }
 }
